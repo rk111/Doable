@@ -26,27 +26,7 @@ FROM base AS deps
 # (apps/*, services/*, packages/*, mcp-servers/*) — pnpm fails at runtime with
 # ERR_MODULE_NOT_FOUND if a workspace member is missing here. When adding a new
 # workspace package, also add it below.
-COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
-COPY apps/web/package.json apps/web/
-COPY services/api/package.json services/api/
-COPY services/ws/package.json services/ws/
-COPY packages/db/package.json packages/db/
-COPY packages/shared/package.json packages/shared/
-COPY packages/docore/package.json packages/docore/
-COPY packages/dovault/package.json packages/dovault/
-COPY packages/doable-sdk/package.json packages/doable-sdk/
-COPY packages/marketplace-bundle/package.json packages/marketplace-bundle/
-COPY mcp-servers/markdown-builder/package.json mcp-servers/markdown-builder/
-COPY mcp-servers/pdf-builder/package.json mcp-servers/pdf-builder/
-COPY mcp-servers/presentation-builder/package.json mcp-servers/presentation-builder/
-COPY mcp-servers/spreadsheet-builder/package.json mcp-servers/spreadsheet-builder/
-# notebooklm/server is a workspace member (pnpm-workspace.yaml). Without
-# its package.json in this stage, `pnpm install --frozen-lockfile` errors
-# with "workspace package not found: notebooklm-mcp-server" and the whole
-# build fails. Docker deploys don't spawn NLM (only bare-metal does — the
-# notebooklm tmux window in start.sh), so we only need the resolution to
-# succeed here; no build target for it below.
-COPY mcp-servers/notebooklm/server/package.json mcp-servers/notebooklm/server/
+COPY . .
 
 # Skip Puppeteer's bundled Chromium during `pnpm install` — the api stage
 # installs Chrome (and uses apt-chromium as the runtime executable) later.
